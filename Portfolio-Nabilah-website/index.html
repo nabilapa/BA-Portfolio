@@ -232,13 +232,14 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
 .state{border-radius:12px;padding:10px 14px;font-weight:700;margin-top:12px;border:2px solid var(--ink);color:#1c1838}
 .state.good{background:#c9f5e1}.state.warn{background:#ffe36e}.state.bad{background:#ffd0c4}
 @media(max-width:480px){.form{grid-template-columns:1fr}}
-.wf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.wf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,280px);justify-content:start;gap:18px;margin-top:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 6px 10px 0}
+.wf figure{scroll-snap-align:start}
 .wf figure{margin:0}.wf a{display:block;border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);background:#f2f2f2}
 .wf img{display:block;width:100%;height:auto}
 .zoom{overflow:hidden;position:relative}.zoom img{transition:transform .2s ease}
 @media (hover:hover) and (pointer:fine){.zoom{cursor:zoom-in}.zoom:hover img{transform:scale(var(--z,1.5))}}
 .wf figcaption{font-size:14px;margin-top:10px}.wf figcaption b{display:block;font-family:Fredoka;font-size:17px}
-@media(max-width:760px){.wf{grid-template-columns:1fr;max-width:380px}}
+
 </style>
 <section class="band" id="case-pos"><div class="wrap">
   <div class="kicker">Case 4 · As-is from a POS I test · To-be: my own proposal</div>
