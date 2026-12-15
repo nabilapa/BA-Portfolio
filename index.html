@@ -28,7 +28,7 @@ button,select,input{font:inherit;color:inherit}
 .receipt{background:var(--paper);color:var(--paperink);font:14px/1.5 "Space Mono",monospace;padding:20px 18px 26px;border-radius:4px;box-shadow:0 10px 24px #0003;-webkit-mask:radial-gradient(circle at 8px 100%,#0000 7px,#000 7.5px) 0 0/16px 100% repeat-x;mask:radial-gradient(circle at 8px 100%,#0000 7px,#000 7.5px) 0 0/16px 100% repeat-x}
 .receipt .row{display:flex;justify-content:space-between;gap:10px}.receipt .row b{white-space:nowrap}.receipt hr{border:0;border-top:2px dashed #1c183855;margin:10px 0}
 .small{font-size:13px;color:var(--muted)}
-.label{font-size:13px;font-weight:700;background:var(--sun);color:var(--paperink);border-radius:6px;padding:2px 8px}
+.label{font-size:13px;font-weight:700;background:var(--sun);color:light-dark(#1c1838,#fff3c4);border-radius:6px;padding:2px 8px}
 details{border:2px solid var(--ink);border-radius:14px;padding:12px 16px;background:var(--card);margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:28px}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid #8884;vertical-align:top}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -116,8 +116,6 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
       <p><strong>Context.</strong> An EDC app that collects market-stall fees for a regional bank. Bills can be active, paid, or written off by the local government (the fee, the late penalty, or both).</p>
       <p><strong>What I found.</strong> Bills that were already written off or paid still printed on the EDC confirmation screen and the receipt as <em>Rp0</em> lines. Traders couldn't tell if they still owed money, and collectors had to explain every receipt.</p>
       <p><strong>My call: enhancement, not a bug.</strong> The maths was right. What was missing was a rule for <em>which</em> statuses should be shown. So I wrote one.</p>
-      <h3 style="margin-top:18px">My responsibilities</h3>
-      <ul class="resp"><li>Found the Rp0 lines while testing the EDC payment flow.</li><li>Analysed the behaviour as a missing display rule rather than a defect.</li><li>Wrote the acceptance criterion and the DoD for the enhancement.</li><li>Proposed the change to the development team.</li><li>Validated the implementation in SIT.</li></ul>
     </div>
     <div class="card">
       <h3>Try it</h3>
@@ -126,6 +124,7 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
       <div class="lines" id="lines"></div>
     </div>
   </div>
+  <div class="card resp-card" style="margin-top:22px"><h3>My responsibilities</h3><ul class="resp"><li>Found the Rp0 lines while testing the EDC payment flow.</li><li>Analysed the behaviour as a missing display rule rather than a defect.</li><li>Wrote the acceptance criterion and the DoD for the enhancement.</li><li>Proposed the change to the development team.</li><li>Validated the implementation in SIT.</li></ul></div>
   <div class="receipts" style="margin-top:22px">
     <div><h4>Before: every line prints</h4><div class="receipt" id="rcBefore"></div></div>
     <div><h4>After: active bills only</h4><div class="receipt" id="rcAfter"></div></div>
@@ -167,8 +166,6 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
       <p><strong>Root cause: a gap in the requirement.</strong> It specified code entry on the EDC but no admin menu to create the codes. Two parts of the system were missing a shared piece of data.</p>
       <p><strong>What I did.</strong> Raised it with the developers during SIT and proposed a new <em>Units</em> menu: unit code, unit number, registration date, complex code, active status, and actions to generate a QR and deactivate a unit.</p>
       <p><span class="label">Outcome</span> The menu has been built and is in the client POC build. It hasn't been presented to the client yet, so it isn't live.</p>
-      <h3 style="margin-top:18px">My responsibilities</h3>
-      <ul class="resp"><li>Found during SIT that the EDC flow couldn't be tested: no unit codes existed anywhere.</li><li>Traced the root cause to a requirement gap between the EDC and the web admin.</li><li>Proposed the Units menu to the developers: its fields, status and actions.</li><li>Tested the menu end to end in SIT once it was built.</li></ul>
     </div>
     <div>
       <div class="codes" id="modeBtns"></div>
@@ -177,6 +174,7 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
       <p class="small">Pick a mode, then scan a unit. Sample data.</p>
     </div>
   </div>
+  <div class="card resp-card" style="margin-top:22px"><h3>My responsibilities</h3><ul class="resp"><li>Found during SIT that the EDC flow couldn't be tested: no unit codes existed anywhere.</li><li>Traced the root cause to a requirement gap between the EDC and the web admin.</li><li>Proposed the Units menu to the developers: its fields, status and actions.</li><li>Tested the menu end to end in SIT once it was built.</li></ul></div>
   <h3 style="margin-top:30px">How I'd document it now <span class="label" style="font-family:'DM Sans';font-size:13px;vertical-align:middle">Reconstructed for this portfolio</span></h3>
   <p class="small">At the time I raised this verbally. Below is the write-up I'd hand over today: a data model, a spec excerpt, and acceptance criteria.</p>
   <div class="card" style="margin-top:14px">
@@ -191,7 +189,7 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
 .spec .hd b{font-size:16px}
 .spec table{border-collapse:collapse;width:100%;font-size:13px}.spec th,.spec td{border:1px solid #777;padding:6px 8px;text-align:left;vertical-align:top}.spec th{background:#e9e9e9}
 .spec td:first-child{white-space:nowrap}
-.resp{margin:6px 0 0;padding-left:20px}.resp li{margin:3px 0}
+.resp{margin:6px 0 0;padding-left:20px;columns:2 320px;column-gap:40px}.resp li{margin:3px 0;break-inside:avoid}
 </style>
   <div class="spec">
     <div class="hd"><b>Functional Specification: Unit Management (web admin)</b><span>Excerpt · reconstructed for portfolio</span></div>
@@ -241,14 +239,13 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
       <p><strong>Gap.</strong> The standard product only reported SLA and error incidents per ATM. The client also needed transaction volume per ATM and a reconciliation report.</p>
       <p><strong>What I did.</strong> Met the client directly to gather their requirements before the POC, mapped each need against the standard product in a gap table, wrote the demo scenario, and presented the POC. For the missing reports I proposed a bridge: our internal team prepares them for the client while the new module is built after PO.</p>
       <p><span class="label">Outcome</span> After the presentation, Sales took the deal forward. The client later proceeded to a Purchase Order, with the new reports in the development scope.</p>
-      <h3 style="margin-top:18px">My responsibilities</h3>
-      <ul class="resp"><li>Ran the requirements meeting with the client before the POC.</li><li>Compared each requirement with the standard product and documented the gaps.</li><li>Wrote the demo scenario and presented the POC to the client.</li><li>Proposed interim reports for the gaps, with the full module after PO.</li><li>Handed the account over to Sales after the presentation.</li></ul>
     </div>
     <div>
       <div class="chips" id="gapChips"></div>
       <div class="gap" id="gapList"></div>
     </div>
   </div>
+  <div class="card resp-card" style="margin-top:22px"><h3>My responsibilities</h3><ul class="resp"><li>Ran the requirements meeting with the client before the POC.</li><li>Compared each requirement with the standard product and documented the gaps.</li><li>Wrote the demo scenario and presented the POC to the client.</li><li>Proposed interim reports for the gaps, with the full module after PO.</li><li>Handed the account over to Sales after the presentation.</li></ul></div>
   <div class="steps">
     <div><b>Gather</b> Requirements meeting with the client.</div>
     <div><b>Map</b> As-is product vs. need, item by item.</div>
@@ -290,7 +287,7 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
     <div id="flowNote" aria-live="polite"></div>
   </div>
 
-  <div style="margin-top:24px;max-width:760px">
+  <div style="margin:24px auto 0;max-width:760px">
     <div class="card">
       <span class="label">My proposal, not in the product</span>
       <h3 style="margin-top:10px">To-be: counting the drawer at shift close</h3>
