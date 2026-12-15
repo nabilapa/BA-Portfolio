@@ -56,7 +56,7 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
 <header class="hero band"><div class="wrap">
   <div>
     <h1>Nabilah Putri Aprilia</h1>
-    <p><strong>QA moving into Business Analysis.</strong> Four years testing banking and payment apps taught me where requirements break: the edge cases nobody wrote down. Now I want to write them down first.</p>
+    <p><strong>Business Analyst · Banking &amp; payment systems</strong><br>QA professional with 4+ years on banking and payment applications. Alongside testing, I analyse requirements, find the gaps between what's specified and what the business needs, and present solutions to clients. Based in Jakarta, Indonesia.</p>
     <span class="tag">Payments domain</span><span class="tag">Requirements analysis</span><span class="tag">Gap analysis</span><span class="tag">Acceptance criteria</span><span class="tag">Client demos</span>
     <div class="cta"><a class="btn" href="#case-receipt">See the case studies</a><a class="btn" href="https://www.linkedin.com/in/nabilah-putri-aprilia-724837168/" id="linkedin">LinkedIn</a><a class="btn" href="mailto:nabilahputri8@gmail.com">nabilahputri8@gmail.com</a></div>
   </div>
@@ -164,7 +164,7 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
       <p><strong>What I found in SIT.</strong> To pull up a unit's bills, the EDC asks for a unit code or a QR scan. But the web admin only had a menu for the housing complex itself. There was nowhere to create a unit code or a QR, so the EDC flow couldn't be tested, and collectors couldn't have used it.</p>
       <p><strong>Root cause: a gap in the requirement.</strong> It specified code entry on the EDC but no admin menu to create the codes. Two parts of the system were missing a shared piece of data.</p>
       <p><strong>What I did.</strong> Raised it with the developers during SIT and proposed a new <em>Units</em> menu: unit code, unit number, registration date, complex code, active status, and actions to generate a QR and deactivate a unit.</p>
-      <p><span class="label">Outcome</span> The menu was built and is part of an upcoming client POC demo.</p>
+      <p><span class="label">Outcome</span> The menu has been built and is in the client POC build. It hasn't been presented to the client yet, so it isn't live.</p>
     </div>
     <div>
       <div class="codes" id="modeBtns"></div>
@@ -211,11 +211,11 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
     </div>
   </div>
   <div class="steps">
-    <div><b>Listen</b>Collect what the client actually needs to see.</div>
-    <div><b>Map</b>As-is product vs. need, item by item.</div>
-    <div><b>Demo</b>Scenario built on what works today.</div>
-    <div><b>Bridge</b>Interim reports, then the custom module.</div>
-    <div><b>Hand over</b>Sales takes it from here.</div>
+    <div><b>Listen</b> Collect what the client actually needs to see.</div>
+    <div><b>Map</b> As-is product vs. need, item by item.</div>
+    <div><b>Demo</b> Scenario built on what works today.</div>
+    <div><b>Bridge</b> Interim reports, then the custom module.</div>
+    <div><b>Hand over</b> Sales takes it from here.</div>
   </div>
 </div></section>
 
@@ -271,8 +271,20 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
   </div>
 
   <div class="card" style="margin-top:24px">
+    <h3>Business case</h3>
+    <table class="stack"><thead><tr><th>Part</th><th>Detail</th></tr></thead><tbody>
+      <tr><td><b>Problem</b></td><td>Opening cash is recorded, but the drawer is never counted at shift close, so a cash shortage or surplus goes undetected.</td></tr>
+      <tr><td><b>Impact</b></td><td>The merchant owner can't tell when cash goes missing, on which shift, or why, and has nothing to follow up with.</td></tr>
+      <tr><td><b>Proposed solution</b></td><td>A cash count step at End Shift, recorded cash in and out during the shift, and owner review of large differences in the web admin.</td></tr>
+      <tr><td><b>Business rules</b></td><td>Expected cash = opening cash + cash sales + cash in − cash out. Only physical cash counts: debit, credit card and QRIS go to the bank account, so their sales, voids and refunds are left out. Any cash taken from the drawer during the shift, such as an expense or a cash drop to the safe, is recorded as cash out.</td></tr>
+      <tr><td><b>Exceptions</b></td><td>Any difference needs a reason before the shift closes. A difference above the owner's limit is flagged for review but doesn't block the cashier.</td></tr>
+      <tr><td><b>Expected outcome</b></td><td>Every shift ends with a cash figure the owner can trust, and every difference has a reason and a cashier name attached.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="card" style="margin-top:24px">
     <h3>Benchmark: what common POS apps already do</h3>
-    <p class="small" style="margin-top:0">Cash control at shift close is standard in POS apps on the Indonesian market. I checked how they handle it, then fitted it to this product's constraint: one user role per device.</p>
+    <p class="small" style="margin-top:0">Cash control at shift close is a common feature in POS apps on the Indonesian market; majoo, for example, shows the difference between system cash and actual cash at closing and lets staff record cash in and out. I compared that with this product, then fitted it to one constraint: one user role per device.</p>
     <table class="stack"><thead><tr><th>Common practice</th><th>This product today</th><th>My proposal</th></tr></thead><tbody>
       <tr><td>Count the drawer at close and compare it with system cash</td><td>Not done</td><td>Cash count step at End Shift (phase 1)</td></tr>
       <tr><td>Record cash taken in or out during the shift</td><td>Not available</td><td>Recorded cash in/out, counted in expected cash (phase 1)</td></tr>
@@ -321,13 +333,14 @@ footer{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px)}footer a
     <h2>About me</h2>
     <p>I've spent 4+ years in QA on web-based banking and payment applications: Mini ATM, EDC, POS, debit and QRIS flows, settlement and reversal. I've run SIT, UAT and PTR, tested APIs in Postman, and automated with Selenium, Playwright, Katalon and Pytest.</p>
     <p>Before my current QA-only role I also wrote FSD/TSD documents, gathered requirements, drew wireframes in Figma, and presented POCs to banking clients. That's the work I want to do full time.</p>
+    <p><strong>Education:</strong> Informatics Engineering, Trisakti University (2017–2021).<br><strong>Location:</strong> Jakarta, Indonesia.</p>
   </div>
   <div class="card" style="background:var(--sun)">
     <h3>Toolbox</h3>
     <span class="tag">User stories</span><span class="tag">Acceptance criteria</span><span class="tag">Gap analysis</span><span class="tag">Process flows</span><span class="tag">FSD / TSD</span><span class="tag">Figma</span><span class="tag">Postman</span><span class="tag">Jira</span><span class="tag">SIT / UAT</span><span class="tag">ISO 8583</span>
   </div>
 </div></section>
-<footer><div class="wrap"><strong>Nabilah Putri Aprilia</strong> · Business Analyst in the making · <a href="mailto:nabilahputri8@gmail.com">nabilahputri8@gmail.com</a> · <a href="https://www.linkedin.com/in/nabilah-putri-aprilia-724837168/">LinkedIn</a></div></footer>
+<footer><div class="wrap"><strong>Nabilah Putri Aprilia</strong> · Banking &amp; payment systems · Jakarta, Indonesia · <a href="mailto:nabilahputri8@gmail.com">nabilahputri8@gmail.com</a> · <a href="https://www.linkedin.com/in/nabilah-putri-aprilia-724837168/">LinkedIn</a></div></footer>
 
 <script>
 {
