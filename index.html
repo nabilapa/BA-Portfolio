@@ -116,6 +116,8 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
       <p><strong>Context.</strong> An EDC app that collects market-stall fees for a regional bank. Bills can be active, paid, or written off by the local government (the fee, the late penalty, or both).</p>
       <p><strong>What I found.</strong> Bills that were already written off or paid still printed on the EDC confirmation screen and the receipt as <em>Rp0</em> lines. Traders couldn't tell if they still owed money, and collectors had to explain every receipt.</p>
       <p><strong>My call: enhancement, not a bug.</strong> The maths was right. What was missing was a rule for <em>which</em> statuses should be shown. So I wrote one.</p>
+      <h3 style="margin-top:18px">My responsibilities</h3>
+      <ul class="resp"><li>Found the Rp0 lines while testing the EDC payment flow.</li><li>Analysed the behaviour as a missing display rule rather than a defect.</li><li>Wrote the acceptance criterion and the DoD for the enhancement.</li><li>Proposed the change to the development team.</li><li>Validated the implementation in SIT.</li></ul>
     </div>
     <div class="card">
       <h3>Try it</h3>
@@ -165,6 +167,8 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
       <p><strong>Root cause: a gap in the requirement.</strong> It specified code entry on the EDC but no admin menu to create the codes. Two parts of the system were missing a shared piece of data.</p>
       <p><strong>What I did.</strong> Raised it with the developers during SIT and proposed a new <em>Units</em> menu: unit code, unit number, registration date, complex code, active status, and actions to generate a QR and deactivate a unit.</p>
       <p><span class="label">Outcome</span> The menu has been built and is in the client POC build. It hasn't been presented to the client yet, so it isn't live.</p>
+      <h3 style="margin-top:18px">My responsibilities</h3>
+      <ul class="resp"><li>Found during SIT that the EDC flow couldn't be tested: no unit codes existed anywhere.</li><li>Traced the root cause to a requirement gap between the EDC and the web admin.</li><li>Proposed the Units menu to the developers: its fields, status and actions.</li><li>Tested the menu end to end in SIT once it was built.</li></ul>
     </div>
     <div>
       <div class="codes" id="modeBtns"></div>
@@ -174,12 +178,45 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
     </div>
   </div>
   <h3 style="margin-top:30px">How I'd document it now <span class="label" style="font-family:'DM Sans';font-size:13px;vertical-align:middle">Reconstructed for this portfolio</span></h3>
-  <p class="small">At the time I raised this verbally. Here's the write-up I'd hand over today.</p>
-  <div class="model">
-    <div class="card"><h3>Housing complex</h3><span class="small">The merchant</span><ul><li>Linked to one EDC</li><li>Billing period</li><li>Rates: maintenance, security, cleaning</li></ul></div>
-    <div class="card"><h3>Unit <span class="small">(1 complex → many units)</span></h3><ul><li>Unit code, unique</li><li>Unit number</li><li>Registration date</li><li>Status: active / inactive</li><li>QR generated from the code</li></ul></div>
-    <div class="card" style="background:var(--sun)"><h3>Rules</h3><ul><li>The code belongs to the unit, so it stays when residents change</li><li>Outstanding bills stay payable after a unit is deactivated</li><li>No bills to pay means the scan stops with an alert</li></ul></div>
+  <p class="small">At the time I raised this verbally. Below is the write-up I'd hand over today: a data model, a spec excerpt, and acceptance criteria.</p>
+  <div class="card" style="margin-top:14px">
+    <h3>Data model</h3>
+    <p class="small" style="margin-top:0">The Unit table is what was missing. It links the codes the EDC scans to the complex and its bills.</p>
+    <div style="overflow-x:auto;border:2px solid var(--ink);border-radius:14px;background:#fff"><a class="zoom" href="img/units-erd.png" target="_blank" rel="noopener" style="display:block;min-width:680px;--z:1.5"><img src="img/units-erd.png" width="2000" height="1120" loading="lazy" style="display:block;width:100%;height:auto" alt="Entity relationship diagram. A housing complex has many units and uses one or more EDC terminals. A unit is billed zero or more bills. A bill is paid by zero or one payment. An EDC terminal records zero or more payments."></a></div>
   </div>
+<style>
+.spec{background:#fff;color:#111;border:1px solid #999;padding:28px 30px;margin-top:18px;font:14px/1.55 Arial,Helvetica,sans-serif;box-shadow:3px 3px 0 #0002}
+.spec h4{font:bold 15px Arial,Helvetica,sans-serif;margin:20px 0 8px}.spec h4:first-of-type{margin-top:12px}
+.spec .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid #111;padding-bottom:8px;font-size:13px}
+.spec .hd b{font-size:16px}
+.spec table{border-collapse:collapse;width:100%;font-size:13px}.spec th,.spec td{border:1px solid #777;padding:6px 8px;text-align:left;vertical-align:top}.spec th{background:#e9e9e9}
+.spec td:first-child{white-space:nowrap}
+.resp{margin:6px 0 0;padding-left:20px}.resp li{margin:3px 0}
+</style>
+  <div class="spec">
+    <div class="hd"><b>Functional Specification: Unit Management (web admin)</b><span>Excerpt · reconstructed for portfolio</span></div>
+    <h4>1. Purpose</h4>
+    <p style="margin:0">Let the admin register each unit in a housing complex with a unique code and QR, so collectors can pull up a unit's bills on the EDC by typing the code or scanning the QR.</p>
+    <h4>2. Unit list fields</h4>
+    <table class="stack"><thead><tr><th>Field</th><th>Type</th><th>Rule</th></tr></thead><tbody>
+      <tr><td>Unit code</td><td>Text</td><td>Unique. Stays with the unit when residents change.</td></tr>
+      <tr><td>Unit number</td><td>Text</td><td>Required. Unique within the complex.</td></tr>
+      <tr><td>Registration date</td><td>Date</td><td>Set when the unit is added.</td></tr>
+      <tr><td>Complex code</td><td>Text</td><td>The complex the unit belongs to.</td></tr>
+      <tr><td>Status</td><td>Active / Inactive</td><td>New units are Active.</td></tr>
+      <tr><td>Actions</td><td>Buttons</td><td>Generate QR, Deactivate.</td></tr>
+    </tbody></table>
+    <h4>3. Functional requirements</h4>
+    <table class="stack"><thead><tr><th>ID</th><th>Requirement</th><th>Covered by</th></tr></thead><tbody>
+      <tr><td>FR-01</td><td>The admin can add a unit to a complex. The system assigns it a unique unit code.</td><td>AC: New resident, same code</td></tr>
+      <tr><td>FR-02</td><td>The admin can generate a QR for an active unit. The QR holds the unit code.</td><td>AC: QR equals code</td></tr>
+      <tr><td>FR-03</td><td>The admin can deactivate a unit. Its unpaid bills stay payable.</td><td>AC: Inactive with arrears</td></tr>
+      <tr><td>FR-04</td><td>On the EDC, entering a unit code or scanning its QR returns that unit's unpaid bills and the total.</td><td>AC: Active unit with bills</td></tr>
+      <tr><td>FR-05</td><td>If the unit has no unpaid bills, the EDC shows "No bills to pay" and the flow stops.</td><td>AC: Nothing to pay</td></tr>
+      <tr><td>FR-06</td><td>If the code isn't registered for the complex linked to the EDC, the EDC shows "Code not registered for this complex".</td><td>Test scenario only</td></tr>
+    </tbody></table>
+  </div>
+  <h3 style="margin-top:28px">Acceptance criteria</h3>
   <div class="ac" id="unitAc"></div>
 </div></section>
 
@@ -202,8 +239,10 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
     <div>
       <p><strong>Need.</strong> A bank prospect wanted a web dashboard to monitor its ATMs, plus file distribution to push patches to many ATMs at once.</p>
       <p><strong>Gap.</strong> The standard product only reported SLA and error incidents per ATM. The client also needed transaction volume per ATM and a reconciliation report.</p>
-      <p><strong>What I did.</strong> Mapped as-is capability against each need in a gap table, wrote the demo scenario, and presented the POC. For the missing reports I proposed a bridge: our internal team prepares them for the client while the new module is built after PO.</p>
+      <p><strong>What I did.</strong> Met the client directly to gather their requirements before the POC, mapped each need against the standard product in a gap table, wrote the demo scenario, and presented the POC. For the missing reports I proposed a bridge: our internal team prepares them for the client while the new module is built after PO.</p>
       <p><span class="label">Outcome</span> After the presentation, Sales took the deal forward. The client later proceeded to a Purchase Order, with the new reports in the development scope.</p>
+      <h3 style="margin-top:18px">My responsibilities</h3>
+      <ul class="resp"><li>Ran the requirements meeting with the client before the POC.</li><li>Compared each requirement with the standard product and documented the gaps.</li><li>Wrote the demo scenario and presented the POC to the client.</li><li>Proposed interim reports for the gaps, with the full module after PO.</li><li>Handed the account over to Sales after the presentation.</li></ul>
     </div>
     <div>
       <div class="chips" id="gapChips"></div>
@@ -211,7 +250,7 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
     </div>
   </div>
   <div class="steps">
-    <div><b>Listen</b> Collect what the client actually needs to see.</div>
+    <div><b>Gather</b> Requirements meeting with the client.</div>
     <div><b>Map</b> As-is product vs. need, item by item.</div>
     <div><b>Demo</b> Scenario built on what works today.</div>
     <div><b>Bridge</b> Interim reports, then the custom module.</div>
