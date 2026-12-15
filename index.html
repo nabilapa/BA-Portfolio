@@ -30,7 +30,7 @@ button,select,input{font:inherit;color:inherit}
 .small{font-size:13px;color:var(--muted)}
 .label{font-size:13px;font-weight:700;background:var(--sun);color:light-dark(#1c1838,#fff3c4);border-radius:6px;padding:2px 8px}
 details{border:2px solid var(--ink);border-radius:14px;padding:12px 16px;background:var(--card);margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:28px}
-table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid #8884;vertical-align:top}
+table{border-collapse:collapse;width:100%}#trace td:first-child{white-space:nowrap}th,td{text-align:left;padding:8px;border-bottom:1px solid #8884;vertical-align:top}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stack td:empty{display:none}}
 </style>
@@ -268,7 +268,7 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
 .state{border-radius:12px;padding:10px 14px;font-weight:700;margin-top:12px;border:2px solid var(--ink);color:#1c1838}
 .state.good{background:#c9f5e1}.state.warn{background:#ffe36e}.state.bad{background:#ffd0c4}
 @media(max-width:480px){.form{grid-template-columns:1fr}}
-.wf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,280px);justify-content:start;gap:18px;margin-top:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 6px 10px 0}
+.wf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,280px);justify-content:safe center;gap:18px;margin-top:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 6px 10px 0}
 .wf figure{scroll-snap-align:start}
 .wf figure{margin:0}.wf a{display:block;border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);background:#f2f2f2}
 .wf img{display:block;width:100%;height:auto}
