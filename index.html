@@ -312,7 +312,8 @@ nav b{font-family:Fredoka;font-size:20px;margin-right:auto}nav a{color:inherit;f
       <tr><td><b>Problem</b></td><td>Opening cash is recorded, but the drawer is never counted at shift close, so a cash shortage or surplus goes undetected.</td></tr>
       <tr><td><b>Impact</b></td><td>The merchant owner can't tell when cash goes missing, on which shift, or why, and has nothing to follow up with.</td></tr>
       <tr><td><b>Proposed solution</b></td><td>A cash count step at End Shift, recorded cash in and out during the shift, and owner review of large differences in the web admin.</td></tr>
-      <tr><td><b>Business rules</b></td><td>Expected cash = opening cash + cash sales + cash in − cash out. Only physical cash counts: debit, credit card and QRIS go to the bank account, so their sales, voids and refunds are left out. Any cash taken from the drawer during the shift, such as an expense or a cash drop to the safe, is recorded as cash out.</td></tr>
+      <tr><td><b>Business rules</b></td><td>Expected cash = opening cash + cash sales + cash in − cash out. Only physical cash counts: debit, credit card and QRIS go to the bank account, so their sales, voids and refunds are left out. Any cash taken from the drawer during the shift, such as an expense or a cash drop to the safe, is recorded as cash out. The cashier name on each reconciliation comes from the user account logged in on the EDC; it can't be typed in by hand.</td></tr>
+      <tr><td><b>Known limitation</b></td><td>If several cashiers share one EDC account, the name identifies the account, not the person. Phase 2 closes this with a PIN for each cashier on the same device.</td></tr>
       <tr><td><b>Exceptions</b></td><td>Any difference needs a reason before the shift closes. A difference above the owner's limit is flagged for review but doesn't block the cashier.</td></tr>
       <tr><td><b>Expected outcome</b></td><td>Every shift ends with a cash figure the owner can trust, and every difference has a reason and a cashier name attached.</td></tr>
     </tbody></table>
@@ -487,7 +488,7 @@ const trace=[['AC-1','Given counted cash equals expected cash (opening cash + ca
 ['AC-4','Given the difference is at or under the limit, when a reason is chosen, then the shift closes and the reason is saved to the report.','Difference −50.000 → closes, not flagged'],
 ['AC-5','Given the owner is in the web admin, when they set the review limit, then it applies to every device of that merchant.','Limit changed to 100.000 → −75.000 no longer flagged'],
 ['AC-6','Given the cashier recorded cash out with an amount and a note during the shift, when the shift is closed, then expected cash is reduced by that amount.','Cash out 25.000 recorded, drawer 1.975.000 → difference 0, closes'],
-['AC-7','Given a shift is closed, when the report is saved, then the cash reconciliation is stored under the cashier\'s name and shown to the owner in the web admin.','Close as kasir01 → web admin shows kasir01 on the flagged shift']];
+['AC-7','Given a shift is closed, when the report is saved, then the cash reconciliation is stored under the name of the user account logged in on the EDC and shown to the owner in the web admin. The name can\'t be edited.','Close as kasir01 → web admin shows kasir01 on the flagged shift']];
 $('trace').innerHTML=trace.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('');
 }
 </script>
